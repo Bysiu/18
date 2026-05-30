@@ -1,0 +1,116 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.96 0.02 90);
+  --card: oklch(0.09 0 0);
+  --card-foreground: oklch(0.96 0.02 90);
+  --popover: oklch(0.09 0 0);
+  --popover-foreground: oklch(0.96 0.02 90);
+  --primary: oklch(0.78 0.13 85);
+  --primary-foreground: oklch(0.05 0 0);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(0.96 0.02 90);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.7 0.03 85);
+  --accent: oklch(0.78 0.13 85);
+  --accent-foreground: oklch(0.05 0 0);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.96 0.02 90);
+  --border: oklch(0.78 0.13 85 / 25%);
+  --input: oklch(0.15 0 0);
+  --ring: oklch(0.78 0.13 85);
+  --gold: #d4af37;
+  --gold-glow: #f4d77a;
+  --gradient-gold: linear-gradient(135deg, #b8862a 0%, #d4af37 35%, #f4d77a 50%, #d4af37 65%, #8a6516 100%);
+  --shadow-gold: 0 0 40px rgba(212, 175, 55, 0.35), 0 0 80px rgba(212, 175, 55, 0.15);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body, #root { height: 100%; }
+  body {
+    background-color: #0a0a0a;
+    color: var(--color-foreground);
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% 200%;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+  .bg-gold { background: var(--gradient-gold); background-size: 200% 200%; animation: shimmer 5s ease-in-out infinite; }
+  .border-gold { border-color: var(--gold); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .glow-gold { filter: drop-shadow(0 0 12px rgba(212,175,55,0.6)); }
+  .fade-in { animation: fadeIn 1s ease-out both; }
+  .fade-in-up { animation: fadeInUp 0.9s ease-out both; }
+  .pop-in { animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
+}
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.4), 0 0 40px rgba(212,175,55,0.2); }
+  50% { box-shadow: 0 0 40px rgba(212,175,55,0.7), 0 0 80px rgba(212,175,55,0.35); }
+}
+.pulse-gold { animation: goldPulse 2.5s ease-in-out infinite; }
